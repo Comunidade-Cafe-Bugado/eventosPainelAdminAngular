@@ -48,7 +48,7 @@ trace, URL/método da requisição e o ambiente (`production`/`development`).
    nenhum erro, nenhuma mudança de comportamento.
 
 **Como verificar que está funcionando:**
-1. Rode `npm start` e abra `http://localhost:4200`.
+1. Rode `pnpm start` e abra `http://localhost:4200`.
 2. Abra o DevTools do navegador (F12) → aba Console → digite
    `throw new Error("teste sentry")` e pressione Enter.
 3. No painel do Sentry, abra o projeto do frontend → menu **"Issues"** — o erro deve
@@ -96,7 +96,7 @@ design; ele só permite *enviar* eventos, não ler dados).
 ## Checklist de verificação local
 
 1. Preencha `sentryDsn` nos dois arquivos de `environments/`.
-2. Rode `npm start`.
+2. Rode `pnpm start`.
 3. Force um erro no console do navegador e confirme que aparece em Issues no Sentry.
 4. Navegue por algumas telas do painel e confira no dashboard do Umami se os
    pageviews aparecem (lembre-se da ressalva sobre `localhost` acima).
