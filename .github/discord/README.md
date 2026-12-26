@@ -10,9 +10,9 @@ Só observa eventos: não roda código de PR, não altera o repositório e nunca
 |---|---|
 | `#painel-tarefas` (fórum) | Um post por **issue**. Tags seguem as labels (tipo), 🚧 quando há responsável, ✅ e arquivado ao fechar. Comentários da issue entram no post. |
 | `#painel-prs` (fórum) | Um post por **PR**: review pedido (menciona o reviewer), aprovado / mudanças pedidas (menciona o autor), CI, preview da Vercel, merge. Arquivado ao fechar. |
-| `#painel-github` | Commits em `development` e `production`, releases. |
+| `#painel-github` | Commits em `develop` e `main`, releases. |
 | `#painel-deploys` | Deploys da Vercel (produção, desenvolvimento e previews). |
-| `#painel-alertas` | CI/CodeQL quebrado em `development`/`production` (@Lead @Dev), deploy de produção falhou e painel de produção fora do ar (@Lead @Dev). |
+| `#painel-alertas` | CI/CodeQL quebrado em `develop`/`main` (@Lead @Dev), deploy de produção falhou e painel de produção fora do ar (@Lead @Dev). |
 | `#painel-geral` | Resumo semanal (segunda, 09:00). |
 
 ## Arquivos
@@ -54,4 +54,4 @@ node --test .github/discord/lib.test.mjs
 Os workflows podem ser disparados manualmente em **Actions → Discord · Health / Resumo semanal → Run workflow**.
 
 > Os eventos `issues`, `pull_request_target`, `workflow_run`, `deployment_status`, `release` e `schedule`
-> usam o workflow da branch padrão (`production`): a integração só fica completa depois do merge em `production`.
+> usam o workflow da branch padrão (`develop`).

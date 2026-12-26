@@ -4,7 +4,7 @@ export const GITHUB_UNAVAILABLE_MESSAGE = 'Não foi possível consultar o GitHub
 /**
  * Hoje a API responde 502 tanto para usuário inexistente quanto para falha da
  * integração, e o motivo vem no texto (ex.: "Falha ao consultar a API do GitHub: 404").
- * O 404 direto também é tratado, para quando cafebugado/eventosBackend#6 for resolvida.
+ * O 404 direto também é tratado, para quando Comunidade-Cafe-Bugado/eventosBackend#6 for resolvida.
  */
 export function isGitHubUserNotFound(error: unknown): boolean {
   const { status, error: body } = (error ?? {}) as { status?: unknown; error?: { detail?: unknown } | null };

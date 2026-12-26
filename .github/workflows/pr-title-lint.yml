@@ -2,8 +2,7 @@ name: PR Title Lint
 
 on:
   pull_request:
-    types: [opened, edited, synchronize]
-    branches: [development, production]
+    types: [opened, edited, synchronize, reopened]
 
 jobs:
   lint-title:
