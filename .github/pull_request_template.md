@@ -12,8 +12,8 @@
 
 ## Checklist
 
-- [ ] Esta branch foi criada a partir de `development` (branch padrão do repo é `production` — cuidado ao criar branch pela UI do GitHub)
-- [ ] `npm run build` passa localmente
-- [ ] `npm test` passa localmente
-- [ ] `npm run lint` passa localmente
+- [ ] Esta branch foi criada a partir da `develop`
+- [ ] `pnpm build` passa localmente
+- [ ] `pnpm test` passa localmente
+- [ ] `pnpm lint` passa localmente
 - [ ] Testei manualmente o fluxo afetado

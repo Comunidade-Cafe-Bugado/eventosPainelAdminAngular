@@ -31,8 +31,8 @@ interface RepoPanelState {
 }
 
 const REPOS: { repo: string; label: string }[] = [
-  { repo: 'cafebugado/eventos', label: 'Frontend' },
-  { repo: 'cafebugado/eventosBackend', label: 'Backend' },
+  { repo: 'Comunidade-Cafe-Bugado/eventos', label: 'Frontend' },
+  { repo: 'Comunidade-Cafe-Bugado/eventosBackend', label: 'Backend' },
 ];
 
 @Component({
