@@ -53,6 +53,21 @@ Abra http://localhost:4200. Não há variáveis de ambiente: os endereços ficam
 
 A [wiki](https://github.com/Comunidade-Cafe-Bugado/eventosPainelAdminAngular/wiki) explica a arquitetura, as permissões e cada tela do painel.
 
+## Commits e versões
+
+Commits e títulos de PR seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), em português e sem `Co-Authored-By`: `tipo(escopo): descrição`. O `pnpm install` ativa um hook que recusa mensagens fora do padrão, e o PR confere de novo.
+
+As versões saem sozinhas quando o CI passa na `main`. Não crie tags à mão.
+
+| Commits desde a última versão | Nova versão |
+|---|---|
+| Algum com `!` ou `BREAKING CHANGE` | 1.0.0 → 2.0.0 |
+| Algum `feat` | 1.0.0 → 1.1.0 |
+| Algum `fix`, `perf` ou `refactor` | 1.0.0 → 1.0.1 |
+| Só `docs`, `style`, `test`, `build`, `ci`, `chore` ou `revert` | nenhuma |
+
+Na `develop`, o que conta é o título do PR, que vira a mensagem do commit no squash. PRs para a `main` usam merge commit.
+
 ## Contribuição
 
 Para participar, chame um dos [líderes do projeto](https://github.com/Comunidade-Cafe-Bugado/.github/blob/main/CONTRIBUTING.md#líderes). Depois, crie sua branch a partir da `develop` e abra o pull request para ela. O passo a passo está no [guia de contribuição](https://github.com/Comunidade-Cafe-Bugado/.github/blob/main/CONTRIBUTING.md).
