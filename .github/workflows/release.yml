@@ -1,0 +1,135 @@
+name: Release
+
+# Roda depois do CI, e não no push: assim só commit testado vira versão.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # As condições ficam no job: um `exit 0` num passo encerra só aquele passo.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Decidir a versão
+        id: version
+        run: |
+          LATEST=$(git tag --list 'v*.*.*' --sort=-version:refname --merged "$HEAD_SHA" | head -n1)
+          if [ -n "$LATEST" ]; then
+            RANGE="$LATEST..$HEAD_SHA"
+          else
+            # Primeira versão: o painel já estava em produção, então começa em 1.0.0.
+            {
+              echo "bump=major"
+              echo "latest="
+              echo "next=v1.0.0"
+              echo "range=$HEAD_SHA"
+            } >> "$GITHUB_OUTPUT"
+            echo "Nenhuma tag encontrada. Primeira versão: v1.0.0"
+            exit 0
+          fi
+
+          SUBJECTS=$(git log "$RANGE" --no-merges --format='%s')
+          BODIES=$(git log "$RANGE" --no-merges --format='%b')
+
+          if echo "$SUBJECTS" | grep -qE '^[a-z]+(\([^)]*\))?!:' || echo "$BODIES" | grep -q '^BREAKING CHANGE'; then
+            BUMP=major
+          elif echo "$SUBJECTS" | grep -qE '^feat(\([^)]*\))?:'; then
+            BUMP=minor
+          elif echo "$SUBJECTS" | grep -qE '^(fix|perf|refactor)(\([^)]*\))?:'; then
+            BUMP=patch
+          else
+            echo "Nenhum feat, fix, perf, refactor ou mudança incompatível desde $LATEST. Sem release."
+            echo "bump=none" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          IFS=. read -r MAJOR MINOR PATCH <<< "${LATEST#v}"
+          case "$BUMP" in
+            major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+            minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+            patch) PATCH=$((PATCH + 1)) ;;
+          esac
+          NEXT="v$MAJOR.$MINOR.$PATCH"
+
+          if git rev-parse -q --verify "refs/tags/$NEXT" > /dev/null; then
+            echo "A tag $NEXT já existe."
+            exit 1
+          fi
+
+          {
+            echo "bump=$BUMP"
+            echo "latest=$LATEST"
+            echo "next=$NEXT"
+            echo "range=$RANGE"
+          } >> "$GITHUB_OUTPUT"
+          echo "$LATEST -> $NEXT ($BUMP)"
+
+      - name: Montar as notas
+        if: steps.version.outputs.bump != 'none'
+        env:
+          RANGE: ${{ steps.version.outputs.range }}
+          LATEST: ${{ steps.version.outputs.latest }}
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          section() {
+            local title="$1" pattern="$2" lines
+            lines=$(git log "$RANGE" --no-merges --format='- %s (%h)' | grep -E "^- ($pattern)" || true)
+            if [ -n "$lines" ]; then
+              printf '### %s\n\n%s\n\n' "$title" "$lines" >> notes.md
+            fi
+          }
+          : > notes.md
+          section 'Mudanças incompatíveis' '[a-z]+(\([^)]*\))?!:'
+          section 'Novidades' 'feat(\([^)]*\))?:'
+          section 'Correções' 'fix(\([^)]*\))?:'
+          section 'Melhorias internas' '(perf|refactor)(\([^)]*\))?:'
+          if [ -n "$LATEST" ]; then
+            echo "Comparação: https://github.com/$REPO/compare/$LATEST...$NEXT" >> notes.md
+          fi
+          cat notes.md
+
+      - name: Criar tag e release
+        if: steps.version.outputs.bump != 'none'
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          gh release create "$NEXT" \
+            --repo "$REPO" \
+            --target "$HEAD_SHA" \
+            --title "$NEXT" \
+            --notes-file notes.md
+
+      # Uma release criada com o token do Actions não dispara o discord-notify.yml.
+      - name: Avisar no Discord
+        if: steps.version.outputs.bump != 'none'
+        run: node .github/discord/notify.mjs release "$NEXT"
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+          DISCORD_CONFIG: ${{ vars.DISCORD_CONFIG || secrets.DISCORD_CONFIG }}
+          DISCORD_WEBHOOKS: ${{ secrets.DISCORD_WEBHOOKS }}
+          GITHUB_TOKEN: ${{ github.token }}

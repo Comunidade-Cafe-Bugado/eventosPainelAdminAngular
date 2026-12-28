@@ -20,6 +20,7 @@ Só observa eventos: não roda código de PR, não altera o repositório e nunca
 - `workflows/discord-notify.yml`: eventos de issues, PRs, reviews, CI (`workflow_run`), deploys (`deployment_status`), push e release.
 - `workflows/discord-health.yml`: verifica a cada 5 min se o painel de produção responde e avisa só quando o estado muda.
 - `workflows/discord-weekly.yml`: resumo semanal.
+- `workflows/release.yml`: cria a release e chama `notify.mjs release`, porque uma release criada pelo Actions não dispara o `discord-notify.yml`.
 - `discord/notify.mjs`: lógica de cada evento. `discord/lib.mjs`: funções puras, testadas em `lib.test.mjs`.
 
 > Os previews da Vercel deste projeto exigem login (Vercel Authentication), por isso o monitor
