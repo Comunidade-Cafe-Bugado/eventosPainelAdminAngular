@@ -1,0 +1,15 @@
+// Alinhamento e espaço em volta ficam com o menu que usa a marca.
+.version-link {
+  display: inline-block;
+  padding: 4px 0;
+  border-radius: 4px;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--mat-sys-on-surface);
+    text-decoration: underline;
+  }
+}

@@ -22,6 +22,11 @@
     .logout-button {
       margin-left: 0;
     }
+
+    .sidebar-version {
+      padding-inline: 0;
+      text-align: center;
+    }
   }
 }
 
@@ -158,6 +163,11 @@
 
 .logout-button {
   margin-left: auto;
+}
+
+// Sem versão conhecida, o elemento fica vazio e não ocupa espaço.
+.sidebar-version:not(:empty) {
+  padding: 0 20px 8px;
 }
 
 @media (max-width: 768px) {
