@@ -9,6 +9,7 @@ import { ThemeService } from '../../../../core/services/theme.service';
 import { RoleLabelPipe } from '../../../../shared/pipes/role-label.pipe';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import { MENU_ITEMS, SITE_URL } from '../../menu-items';
+import { AppVersion } from '../app-version/app-version';
 
 @Component({
   selector: 'app-admin-mobile-nav',
@@ -19,6 +20,7 @@ import { MENU_ITEMS, SITE_URL } from '../../menu-items';
     MatIconModule,
     MatToolbarModule,
     RoleLabelPipe,
+    AppVersion,
   ],
   templateUrl: './admin-mobile-nav.html',
   changeDetection: ChangeDetectionStrategy.Eager,

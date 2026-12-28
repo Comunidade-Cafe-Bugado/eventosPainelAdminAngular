@@ -12,6 +12,7 @@ import { ThemeService } from '../../../../core/services/theme.service';
 import { RoleLabelPipe } from '../../../../shared/pipes/role-label.pipe';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import { MENU_ITEMS, SITE_URL } from '../../menu-items';
+import { AppVersion } from '../app-version/app-version';
 
 @Component({
   selector: 'app-admin-sidebar',
@@ -23,6 +24,7 @@ import { MENU_ITEMS, SITE_URL } from '../../menu-items';
     MatTooltipModule,
     MatDividerModule,
     RoleLabelPipe,
+    AppVersion,
   ],
   templateUrl: './admin-sidebar.html',
   changeDetection: ChangeDetectionStrategy.Eager,
