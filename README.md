@@ -26,7 +26,17 @@ Os dados vêm da [API de eventos](https://github.com/Comunidade-Cafe-Bugado/even
 
 ## Como rodar
 
-Você precisa do [Node.js](https://nodejs.org/) 22 e do [pnpm](https://pnpm.io/installation) 10 ou superior.
+Você precisa do [Node.js](https://nodejs.org/) 22, do [pnpm](https://pnpm.io/installation) 10 ou superior e do [Docker](https://docs.docker.com/get-started/get-docker/).
+
+**1. Ligue o backend**, em um terminal:
+
+```bash
+git clone https://github.com/Comunidade-Cafe-Bugado/eventosBackend.git
+cd eventosBackend
+docker compose up
+```
+
+**2. Ligue o painel**, em outro terminal:
 
 ```bash
 git clone https://github.com/Comunidade-Cafe-Bugado/eventosPainelAdminAngular.git
@@ -35,18 +45,15 @@ pnpm install
 pnpm start
 ```
 
-Abra http://localhost:4200. Não há variáveis de ambiente: os endereços ficam em `src/environments`.
+**3. Abra http://localhost:4200** e entre com `admin@example.com` e a senha `cafebugado`. As outras contas de teste estão no [README do backend](https://github.com/Comunidade-Cafe-Bugado/eventosBackend#readme).
 
-> **Atenção:** o ambiente local usa a API de produção. O que você criar, editar ou excluir com uma conta real muda o site público. Para testar, use uma conta e eventos de teste, ou rode com o backend local.
-
-Para usar o [backend](https://github.com/Comunidade-Cafe-Bugado/eventosBackend) rodando em http://localhost:8000, inicie com `pnpm start:local`.
+Os dados são fictícios e ficam no seu computador: pode criar, editar e excluir à vontade. Não há variáveis de ambiente, e os endereços ficam em `src/environments`. O login com GitHub e Google não funciona no ambiente local.
 
 ## Scripts
 
 | Comando | O que faz |
 |---|---|
-| `pnpm start` | Inicia o servidor de desenvolvimento |
-| `pnpm start:local` | Inicia usando o backend local |
+| `pnpm start` | Inicia o servidor de desenvolvimento, com o backend local |
 | `pnpm build` | Gera a versão de produção |
 | `pnpm lint` | Verifica o código com o ESLint |
 | `pnpm test` | Roda os testes a cada mudança |
