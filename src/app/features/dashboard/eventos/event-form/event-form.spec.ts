@@ -572,6 +572,9 @@ describe('EventForm (capa do evento)', () => {
 
   // Dá tempo de o FileReader do jsdom gerar a prévia.
   const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+  /** Espera a imagem escolhida terminar de ser processada, demore quanto demorar. */
+  const processed = (component: EventForm) =>
+    vi.waitFor(() => expect(component.imageProcessing()).toBe(false));
   const png = (name: string) => new File(['x'], name, { type: 'image/png' });
   /** O input de arquivo, como o navegador entrega no evento change. */
   const pick = (file: File) => ({ target: { files: [file], value: `C:\\fakepath\\${file.name}` } });
@@ -663,7 +666,7 @@ describe('EventForm (capa do evento)', () => {
     expect(component.form.controls.imagemUrl.value).toBe(CAPA);
 
     reads.finish(0);
-    await settle();
+    await processed(component);
     fixture.detectChanges();
 
     expect(component.formActionsDisabled()).toBe(false);
@@ -683,7 +686,7 @@ describe('EventForm (capa do evento)', () => {
     component.onImageFileSelected(pick(png('primeira.png')) as unknown as Event);
     component.onImageFileSelected(pick(png('segunda.png')) as unknown as Event);
     reads.finish(1);
-    await settle();
+    await processed(component);
     reads.finish(0);
     await settle();
 
@@ -698,7 +701,7 @@ describe('EventForm (capa do evento)', () => {
     component.onImageFileSelected(pick(png('primeira.png')) as unknown as Event);
     component.onImageFileSelected(pick(png('segunda.png')) as unknown as Event);
     reads.finish(1);
-    await settle();
+    await processed(component);
     reads.fail(0);
     await settle();
 
