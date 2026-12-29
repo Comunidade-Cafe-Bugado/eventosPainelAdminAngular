@@ -37,13 +37,16 @@ pnpm start
 
 Abra http://localhost:4200. Não há variáveis de ambiente: os endereços ficam em `src/environments`.
 
-> **Atenção:** o ambiente local usa a API de produção. O que você criar, editar ou excluir com uma conta real muda o site público. Para testar, use uma conta e eventos de teste.
+> **Atenção:** o ambiente local usa a API de produção. O que você criar, editar ou excluir com uma conta real muda o site público. Para testar, use uma conta e eventos de teste, ou rode com o backend local.
+
+Para usar o [backend](https://github.com/Comunidade-Cafe-Bugado/eventosBackend) rodando em http://localhost:8000, inicie com `pnpm start:local`.
 
 ## Scripts
 
 | Comando | O que faz |
 |---|---|
 | `pnpm start` | Inicia o servidor de desenvolvimento |
+| `pnpm start:local` | Inicia usando o backend local |
 | `pnpm build` | Gera a versão de produção |
 | `pnpm lint` | Verifica o código com o ESLint |
 | `pnpm test` | Roda os testes a cada mudança |
