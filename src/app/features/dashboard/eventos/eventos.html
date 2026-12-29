@@ -17,6 +17,7 @@
         [ngModel]="rawSearchQuery()"
         (ngModelChange)="onSearchChange($event)"
         placeholder="Nome, descrição ou data"
+        appAutofocus
       />
       <mat-icon matSuffix aria-hidden="true">search</mat-icon>
     </mat-form-field>

@@ -39,6 +39,7 @@ import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/conf
 import { confirmDiscard } from '../../../../shared/components/confirm-dialog/confirm-discard';
 import { LocationSelector } from '../../../../shared/components/location-selector/location-selector';
 import { RichTextEditor } from '../../../../shared/components/rich-text-editor/rich-text-editor';
+import { AutofocusDirective } from '../../../../shared/directives/autofocus.directive';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import {
   formatDateToDisplay,
@@ -69,6 +70,7 @@ import { EventImageAction, EventSaveResult, EventSaveTarget, EventSaver } from '
     MatTooltipModule,
     LocationSelector,
     RichTextEditor,
+    AutofocusDirective,
   ],
   templateUrl: './event-form.html',
   changeDetection: ChangeDetectionStrategy.Eager,
