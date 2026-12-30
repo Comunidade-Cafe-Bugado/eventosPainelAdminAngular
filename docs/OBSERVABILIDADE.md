@@ -40,19 +40,21 @@ trace, URL/método da requisição e o ambiente (`production`/`development`).
 3. Copie o DSN gerado (formato `https://<chave>@<org>.ingest.<regiao>.sentry.io/<id>`).
 4. Cole esse valor no campo `sentryDsn` de
    [src/environments/environment.ts](../src/environments/environment.ts) (build de
-   produção) **e** de
-   [src/environments/environment.development.ts](../src/environments/environment.development.ts)
-   (build de desenvolvimento). Recomenda-se usar projetos Sentry separados para
+   produção). Recomenda-se usar projetos Sentry separados para
    frontend e backend, para não misturar os erros dos dois lados na mesma lista.
 5. Se `sentryDsn` ficar vazio, `initSentry()` simplesmente não inicializa nada —
-   nenhum erro, nenhuma mudança de comportamento.
+   nenhum erro, nenhuma mudança de comportamento. É assim no `pnpm start`, para que
+   erros de teste não se misturem com os reais.
 
 **Como verificar que está funcionando:**
-1. Rode `pnpm start` e abra `http://localhost:4200`.
+1. Preencha `sentryDsn` em
+   [environment.development.ts](../src/environments/environment.development.ts) só
+   para este teste (não faça commit), rode `pnpm start` e abra `http://localhost:4200`.
 2. Abra o DevTools do navegador (F12) → aba Console → digite
    `throw new Error("teste sentry")` e pressione Enter.
 3. No painel do Sentry, abra o projeto do frontend → menu **"Issues"** — o erro deve
    aparecer em poucos segundos.
+4. Deixe o `sentryDsn` de desenvolvimento vazio de novo.
 
 ## Umami (analytics de uso)
 
@@ -85,7 +87,7 @@ com pageviews, visitantes, páginas mais vistas e duração média de sessão.
 | Onde | O quê | Arquivo |
 |---|---|---|
 | Build de produção | DSN do Sentry | [src/environments/environment.ts](../src/environments/environment.ts) |
-| Build de desenvolvimento | DSN do Sentry | [src/environments/environment.development.ts](../src/environments/environment.development.ts) |
+| Build de desenvolvimento | DSN do Sentry (vazio por padrão) | [src/environments/environment.development.ts](../src/environments/environment.development.ts) |
 | HTML estático | Website ID do Umami | [src/index.html](../src/index.html) |
 
 Não há `.env` neste projeto — qualquer valor de configuração do frontend fica
@@ -95,7 +97,7 @@ design; ele só permite *enviar* eventos, não ler dados).
 
 ## Checklist de verificação local
 
-1. Preencha `sentryDsn` nos dois arquivos de `environments/`.
+1. Preencha `sentryDsn` em `environment.development.ts`, sem fazer commit.
 2. Rode `pnpm start`.
 3. Force um erro no console do navegador e confirme que aparece em Issues no Sentry.
 4. Navegue por algumas telas do painel e confira no dashboard do Umami se os
