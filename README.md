@@ -49,6 +49,8 @@ pnpm start
 
 Os dados são fictícios e ficam no seu computador: pode criar, editar e excluir à vontade. Não há variáveis de ambiente, e os endereços ficam em `src/environments`. O login com GitHub e Google não funciona no ambiente local.
 
+Os links de preview dos pull requests também usam dados fictícios, em uma API de desenvolvimento compartilhada. A senha das contas de teste de lá é outra: peça a um dos líderes.
+
 ## Scripts
 
 | Comando | O que faz |
