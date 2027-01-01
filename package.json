@@ -22,7 +22,7 @@
     "@angular/material": "^22.3.5",
     "@angular/platform-browser": "^22.3.4",
     "@angular/router": "^22.3.4",
-    "@sentry/angular": "^11.29.0",
+    "@sentry/angular": "^11.30.0",
     "chart.js": "^4.6.4",
     "ng2-charts": "^12.0.0",
     "rxjs": "~7.8.0",
@@ -43,7 +43,7 @@
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   }
 }
